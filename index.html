@@ -44,7 +44,7 @@
       border-radius: 20px;
       padding: 22px 18px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -99,6 +99,142 @@
       margin: 0;
       color: var(--muted);
       font-size: 0.88rem;
+    }
+
+    @keyframes vipPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+        border-color: rgba(245, 158, 11, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 22px 2px rgba(245, 158, 11, 0.28), 0 12px 26px rgba(0, 0, 0, 0.4);
+        border-color: #fbbf24;
+      }
+    }
+
+    @keyframes sheenSlide {
+      0% {
+        transform: translateX(140%) skewX(-20deg);
+      }
+      55%, 100% {
+        transform: translateX(-180%) skewX(-20deg);
+      }
+    }
+
+    @keyframes badgeBounce {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .vip-discount-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.14), rgba(22, 163, 74, 0.18));
+      border: 1.5px solid rgba(245, 158, 11, 0.7);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: vipPulse 2.6s ease-in-out infinite;
+    }
+
+    .vip-discount-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      animation: sheenSlide 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .vip-discount-badge {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #11141a;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 7px 13px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+      animation: badgeBounce 2.2s ease-in-out infinite;
+    }
+
+    .vip-discount-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vip-discount-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fde68a;
+    }
+
+    .vip-discount-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text);
+      opacity: 0.94;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vip-discount-banner,
+      .vip-discount-banner::before,
+      .vip-discount-badge {
+        animation: none;
+      }
+    }
+
+    .insta-promo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(225, 29, 72, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .insta-promo-text strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fbbf24;
+    }
+
+    .insta-promo-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .insta-promo-cta {
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #11141a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 12px;
+      border-radius: 10px;
     }
 
     .top-tabs {
@@ -453,6 +589,22 @@
       <p>تعمیر و بازسازی تخصصی لاستیک، استعلام، حساب‌های بانکی و ارتباط سریع</p>
     </div>
 
+    <div class="vip-discount-banner">
+      <div class="vip-discount-text">
+        <strong>امتیاز ویژه دارندگان اپلیکیشن کایزن تایر</strong>
+        <span>بهره‌مندی از ۲۰٪ تخفیف در تمامی خدمات تعمیر، بازسازی و محصولات ما</span>
+      </div>
+      <span class="vip-discount-badge">۲۰٪ تخفیف</span>
+    </div>
+
+    <a class="insta-promo" href="https://www.instagram.com/kaizentire_official/" target="_blank" rel="noopener noreferrer">
+      <div class="insta-promo-text">
+        <strong>نمونه‌کارهای ترمیم و بازسازی در اینستاگرام</strong>
+        <span>@kaizentire_official</span>
+      </div>
+      <span class="insta-promo-cta">ورود به پیج</span>
+    </a>
+
     <div class="top-tabs" role="tablist">
       <button type="button" class="tab-btn active" onclick="switchTab('home', this)">خانه و خدمات</button>
       <button type="button" class="tab-btn" onclick="switchTab('request', this)">استعلام و آسیب</button>
@@ -464,7 +616,7 @@
     <section id="sec-home" class="section active">
       <div class="card">
         <h2>خدمات تخصصی کایزن تایر</h2>
-        <p>تمرکز تخصصی ما بر تعمیر و بازسازی اصولی انواع لاستیک برای ناوگان و ماشین‌آلات سنگین و سبک است.</p>
+        <p>تمرکز تخصصی ما بر تعمیر و بازسازی اصولی انواع لاستیک برای ناوگان و ماشین‌آلات سنگین و سبک است. دارندگان این اپلیکیشن از ۲۰٪ تخفیف ویژه بهره‌مند می‌شوند.</p>
         <div class="services-grid">
           <div class="service-item">
             <strong>لاستیک معدنی و سنگین</strong>
@@ -494,7 +646,7 @@
     <section id="sec-request" class="section">
       <div class="card">
         <h2>ثبت درخواست تعمیر و استعلام</h2>
-        <p>مشخصات لاستیک و نوع آسیب را وارد کنید تا خلاصه درخواست برای ارسال در پیام‌رسان آماده شود.</p>
+        <p>مشخصات لاستیک و نوع آسیب را وارد کنید و در صورت نیاز عکس آسیب را انتخاب کنید تا برای ارسال آماده شود (مشمول ۲۰٪ تخفیف ویژه اپ).</p>
         <div class="form-grid">
           <select id="tireType" class="select-control">
             <option value="لاستیک معدنی / دامپتراک / لودر">لاستیک معدنی / دامپتراک / لودر</option>
@@ -504,12 +656,24 @@
           <input id="tireSize" type="text" class="input-control" placeholder="سایز لاستیک (مثلاً 29.5R25 یا 12.00R24)" />
           <input id="damageDesc" type="text" class="input-control" placeholder="نوع آسیب (پارگی دیواره، آج‌بریدگی، پنچری عمیق...)" />
           <textarea id="extraNote" class="textarea-control" placeholder="توضیحات تکمیلی یا شماره تماس (اختیاری)"></textarea>
+
+          <label class="file-drop" for="damagePhoto">
+            <input id="damagePhoto" type="file" accept="image/*" onchange="handleDamagePhotoSelect(event)" />
+            <span class="file-cta">انتخاب عکس آسیب لاستیک (اختیاری)</span>
+            <span class="file-hint">از دیواره، آج یا محل پارگی عکس واضح بگیرید</span>
+          </label>
+          <div id="damageFileMeta" class="file-meta"></div>
+          <div id="damagePreviewWrap" class="preview-wrap">
+            <img id="damagePreviewImg" alt="پیش‌نمایش عکس آسیب لاستیک" />
+          </div>
         </div>
         <div class="actions-row">
           <button type="button" class="action-btn" onclick="buildRequestSummary()">ساخت متن درخواست</button>
-          <button type="button" class="action-btn secondary" onclick="copyRequestSummary()">کپی متن</button>
+          <button type="button" class="action-btn secondary" onclick="shareDamageReport()">ارسال گزارش و عکس</button>
+          <button type="button" class="action-btn secondary" onclick="clearDamagePhoto()">پاک کردن عکس</button>
         </div>
         <div id="requestSummary" class="summary-box"></div>
+        <div id="damageStatusMsg" class="status-msg"></div>
       </div>
     </section>
 
@@ -623,9 +787,13 @@
     <section id="sec-connect" class="section">
       <div class="card">
         <h2>ارتباط سریع و وب‌سایت‌ها</h2>
-        <p>برای ارسال رسید، استعلام یا ورود به وب‌سایت از مسیرهای زیر استفاده کنید:</p>
+        <p>برای ارسال رسید، استعلام با ۲۰٪ تخفیف اپ یا ورود به وب‌سایت از مسیرهای زیر استفاده کنید:</p>
         <div class="channels-grid">
-          <a class="channel-btn primary" href="http://samangostarfartak.ir/" target="_blank" rel="noopener noreferrer">
+          <a class="channel-btn primary" href="https://www.instagram.com/kaizentire_official/" target="_blank" rel="noopener noreferrer">
+            <span>اینستاگرام</span>
+            <span class="channel-tag">@kaizentire_official</span>
+          </a>
+          <a class="channel-btn" href="http://samangostarfartak.ir/" target="_blank" rel="noopener noreferrer">
             <span>سامان‌گستر فرتاک</span>
             <span class="channel-tag">ورود</span>
           </a>
@@ -652,6 +820,7 @@
 
   <script>
     let selectedFile = null;
+    let selectedDamagePhoto = null;
     let builtRequestText = "";
 
     function switchTab(name, btnEl) {
@@ -693,17 +862,81 @@
         "درخواست استعلام و تعمیر | کایزن تایر\n" +
         "نوع لاستیک: " + typeVal + "\n" +
         "سایز: " + sizeVal + "\n" +
-        "نوع آسیب: " + dmgVal +
+        "نوع آسیب: " + dmgVal + "\n" +
+        "امتیاز: دارنده اپلیکیشن (۲۰٪ تخفیف ویژه)" +
+        (selectedDamagePhoto ? "\nفایل عکس آسیب: " + selectedDamagePhoto.name : "") +
         (noteVal ? "\nتوضیحات: " + noteVal : "");
 
       const box = document.getElementById("requestSummary");
       box.style.display = "block";
       box.textContent = builtRequestText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(builtRequestText).catch(() => {});
+      }
+      document.getElementById("damageStatusMsg").textContent = "متن درخواست همراه با امتیاز ۲۰٪ تخفیف کپی شد.";
     }
 
-    function copyRequestSummary() {
+    function handleDamagePhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      const metaEl = document.getElementById("damageFileMeta");
+      const previewWrap = document.getElementById("damagePreviewWrap");
+      const previewImg = document.getElementById("damagePreviewImg");
+      const statusMsg = document.getElementById("damageStatusMsg");
+
+      statusMsg.textContent = "";
+      if (!file) {
+        clearDamagePhoto();
+        return;
+      }
+
+      selectedDamagePhoto = file;
+      metaEl.style.display = "block";
+      metaEl.textContent = "عکس انتخاب‌شده: " + file.name + " (" + formatSize(file.size) + ")";
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewWrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function shareDamageReport() {
+      const statusMsg = document.getElementById("damageStatusMsg");
       if (!builtRequestText) buildRequestSummary();
-      navigator.clipboard.writeText(builtRequestText);
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(builtRequestText).catch(() => {});
+      }
+
+      if (selectedDamagePhoto && navigator.share && navigator.canShare && navigator.canShare({ files: [selectedDamagePhoto] })) {
+        navigator.share({
+          title: "گزارش آسیب لاستیک | کایزن تایر",
+          text: builtRequestText,
+          files: [selectedDamagePhoto]
+        }).catch(() => {});
+        statusMsg.textContent = "پنجره اشتراک‌گذاری باز شد؛ در صورت نیاز متن را پیست کنید.";
+      } else {
+        statusMsg.textContent = "متن گزارش کپی شد؛ عکس را هم در واتساپ یا روبیکا انتخاب و بفرستید.";
+      }
+    }
+
+    function clearDamagePhoto() {
+      selectedDamagePhoto = null;
+      const input = document.getElementById("damagePhoto");
+      const metaEl = document.getElementById("damageFileMeta");
+      const previewWrap = document.getElementById("damagePreviewWrap");
+      const previewImg = document.getElementById("damagePreviewImg");
+      const statusMsg = document.getElementById("damageStatusMsg");
+
+      input.value = "";
+      metaEl.style.display = "none";
+      metaEl.textContent = "";
+      previewWrap.style.display = "none";
+      previewImg.removeAttribute("src");
+      statusMsg.textContent = "";
     }
 
     function formatSize(bytes) {
