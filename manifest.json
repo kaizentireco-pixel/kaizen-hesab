@@ -4,7 +4,7 @@
   "description": "سامانه حسابداری و مدیریت کایزن تایر",
   "start_url": "/kaizen-hesab/",
   "scope": "/kaizen-hesab/",
-  "id": "https://kaizentireco-pixel.github.io/kaizen-hesab/",
+  "id": "[https://kaizentireco-pixel.github.io/kaizen-hesab/]",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
