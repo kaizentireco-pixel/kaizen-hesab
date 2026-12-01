@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f131a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>اپلیکیشن جامع کایزن تایر</title>
   <style>
     :root {
@@ -443,7 +446,7 @@
   <div class="container">
     <div class="header">
       <div class="header-top">
-        <img class="profile-avatar" src="avatar_280.jpg" alt="تصویر پروفایل کایزن تایر" />
+        <img class="profile-avatar" src="./icon-192.png" alt="تصویر پروفایل کایزن تایر" />
         <div class="tire-badge" aria-hidden="true"></div>
       </div>
       <h1>اپلیکیشن جامع کایزن تایر</h1>
@@ -770,6 +773,12 @@
       previewWrap.style.display = "none";
       previewImg.removeAttribute("src");
       statusMsg.textContent = "";
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js").catch(function() {});
+      });
     }
   </script>
 </body>
