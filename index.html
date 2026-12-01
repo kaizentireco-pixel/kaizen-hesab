@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اطلاعات حساب‌های بانکی | کایزن تایر</title>
+  <title>حساب‌های بانکی | کایزن تایر</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #18202c;
-      --muted: #5c6778;
-      --accent: #0f4c81;
-      --accent-soft: #eef5fc;
-      --border: #e2e8f0;
-      --success: #15803d;
+      --bg: #0f131a;
+      --card: #161b24;
+      --row: #1d2330;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --border: #2a3241;
+      --success: #16a34a;
     }
 
     * {
@@ -30,37 +31,62 @@
     }
 
     .container {
-      max-width: 780px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
     .header {
-      background: linear-gradient(135deg, #0f4c81, #1e3a5f);
-      color: #fff;
-      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.15);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tire-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--row);
+      border: 5px solid #2b3342;
+      box-shadow: inset 0 0 0 3px var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tire-badge::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     .header h1 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
     }
 
     .header p {
       margin: 0;
-      opacity: 0.92;
-      font-size: 0.95rem;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    .bank-card {
+    .bank-card,
+    .receipt-box,
+    .connect-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .bank-title {
@@ -70,35 +96,44 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .bank-title h2,
+    .receipt-box h2,
+    .connect-box h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--accent);
     }
 
     .bank-title h2 {
       margin: 0;
-      font-size: 1.15rem;
-      color: var(--accent);
+    }
+
+    .receipt-box p,
+    .connect-box p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
     }
 
     .owner {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.28);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
+      font-size: 0.8rem;
     }
 
     .field {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
+      background: var(--row);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
     }
 
     .field:last-child {
@@ -106,87 +141,248 @@
     }
 
     .label {
+      display: block;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
     }
 
-    .value-box {
+    .value-row {
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .num {
       direction: ltr;
       text-align: left;
       font-family: Consolas, monospace;
-      font-size: 0.96rem;
-      font-weight: bold;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text);
       word-break: break-all;
+      flex: 1;
     }
 
     .copy-btn {
-      direction: rtl;
+      white-space: nowrap;
+      flex-shrink: 0;
       font-family: Tahoma, Vazirmatn, sans-serif;
       background: var(--accent);
-      color: #fff;
+      color: #11141a;
+      font-weight: 700;
       border: none;
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 7px 14px;
       font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .copy-btn:hover {
-      opacity: 0.9;
+      filter: brightness(1.06);
     }
 
     .copy-btn.copied {
       background: var(--success);
+      color: #fff;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--row);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .channel-btn:hover {
+      border-color: var(--accent);
+      background: #232b3b;
+    }
+
+    .channel-btn.primary {
+      background: var(--accent);
+      color: #11141a;
+      border-color: var(--accent);
+    }
+
+    .channel-btn.primary:hover {
+      filter: brightness(1.06);
+      background: var(--accent);
+    }
+
+    .channel-tag {
+      font-size: 0.76rem;
+      opacity: 0.82;
+      font-weight: 400;
+    }
+
+    .file-drop {
+      display: block;
+      border: 1.5px dashed #3b465c;
+      background: var(--row);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .file-drop:hover {
+      border-color: var(--accent);
+    }
+
+    .file-drop input[type="file"] {
+      display: none;
+    }
+
+    .file-cta {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .file-hint {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .file-meta {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      color: #86efac;
+      font-size: 0.83rem;
+      display: none;
+      word-break: break-all;
+    }
+
+    .preview-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 140px;
+      font-family: Tahoma, Vazirmatn, sans-serif;
+      background: var(--accent);
+      color: #11141a;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .action-btn.secondary {
+      background: var(--row);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+      min-width: auto;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #fbbf24;
+      min-height: 1.2em;
     }
 
     .note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 0.9rem;
-      margin-top: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>اطلاعات حساب‌های بانکی کایزن تایر</h1>
-      <p>برای واریز وجه، می‌توانید از اطلاعات کارت، حساب یا شباهای زیر استفاده کنید و با دکمه کپی، عدد را به‌راحتی بردارید.</p>
+      <div class="tire-badge" aria-hidden="true"></div>
+      <h1>حساب‌های بانکی کایزن تایر</h1>
+      <p>برای واریز وجه، شماره کارت، حساب یا شبا را کپی کنید</p>
     </div>
 
     <!-- بانک ملت -->
     <div class="bank-card">
       <div class="bank-title">
         <h2>بانک ملت</h2>
-        <span class="owner">صاحب حساب: قادرنژادآقبلاغی</span>
+        <span class="owner">قادرنژادآقبلاغی</span>
       </div>
       <div class="field">
         <span class="label">شماره کارت</span>
-        <div class="value-box">
-          <span>6104-3377-0000-0000</span>
-          <button class="copy-btn" onclick="copyText(this, '6104337700000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">6104-3387-8654-9705</span>
+          <button class="copy-btn" onclick="copyText(this, '6104338786549705')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره حساب</span>
-        <div class="value-box">
-          <span>0000000000</span>
-          <button class="copy-btn" onclick="copyText(this, '0000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">2009066464</span>
+          <button class="copy-btn" onclick="copyText(this, '2009066464')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره شبا</span>
-        <div class="value-box">
-          <span>IR000120000000000000000000</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR000120000000000000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">IR590120010000002009066464</span>
+          <button class="copy-btn" onclick="copyText(this, 'IR590120010000002009066464')">کپی</button>
         </div>
       </div>
     </div>
@@ -195,67 +391,119 @@
     <div class="bank-card">
       <div class="bank-title">
         <h2>بانک تجارت</h2>
-        <span class="owner">صاحب حساب: قادرنژادی</span>
+        <span class="owner">قادرنژادآقبلاغی</span>
       </div>
       <div class="field">
         <span class="label">شماره کارت</span>
-        <div class="value-box">
-          <span>6273-5311-0000-0000</span>
-          <button class="copy-btn" onclick="copyText(this, '6273531100000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">5859-8318-0045-6229</span>
+          <button class="copy-btn" onclick="copyText(this, '5859831800456229')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره حساب</span>
-        <div class="value-box">
-          <span>0000000000</span>
-          <button class="copy-btn" onclick="copyText(this, '0000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">0143014960154</span>
+          <button class="copy-btn" onclick="copyText(this, '0143014960154')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره شبا</span>
-        <div class="value-box">
-          <span>IR000180000000000000000000</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR000180000000000000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">IR400180000000143014960154</span>
+          <button class="copy-btn" onclick="copyText(this, 'IR400180000000143014960154')">کپی</button>
         </div>
       </div>
     </div>
 
-    <!-- بانک ملی -->
+    <!-- بانک ملی ایران -->
     <div class="bank-card">
       <div class="bank-title">
         <h2>بانک ملی ایران</h2>
-        <span class="owner">صاحب حساب: قادرنژادی</span>
+        <span class="owner">قادرنژادی</span>
       </div>
       <div class="field">
         <span class="label">شماره کارت</span>
-        <div class="value-box">
-          <span>6037-9979-0000-0000</span>
-          <button class="copy-btn" onclick="copyText(this, '6037997900000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">6037-9914-7351-3608</span>
+          <button class="copy-btn" onclick="copyText(this, '6037991473513608')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره حساب</span>
-        <div class="value-box">
-          <span>0000000000</span>
-          <button class="copy-btn" onclick="copyText(this, '0000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">0340140113002</span>
+          <button class="copy-btn" onclick="copyText(this, '0340140113002')">کپی</button>
         </div>
       </div>
       <div class="field">
         <span class="label">شماره شبا</span>
-        <div class="value-box">
-          <span>IR000170000000000000000000</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR000170000000000000000000')">کپی</button>
+        <div class="value-row">
+          <span class="num">IR970170000000340140113002</span>
+          <button class="copy-btn" onclick="copyText(this, 'IR970170000000340140113002')">کپی</button>
         </div>
       </div>
     </div>
 
+    <!-- دسترسی سریع به پیام‌رسان‌ها و پیام‌رسان سازمانی -->
+    <div class="connect-box">
+      <h2>ارتباط سریع و ارسال رسید</h2>
+      <p>پس از واریز، رسید را از طریق یکی از مسیرهای زیر برای کایزن تایر ارسال کنید:</p>
+      <div class="channels-grid">
+        <a class="channel-btn primary" href="https://kaizentireco-pixel.github.io" target="_blank" rel="noopener noreferrer">
+          <span>پیام‌رسان و درگاه کایزن</span>
+          <span class="channel-tag">ورود</span>
+        </a>
+        <a class="channel-btn" href="https://rubika.ir/Gadernazhadi" target="_blank" rel="noopener noreferrer">
+          <span>روبیکا</span>
+          <span class="channel-tag">@Gadernazhadi</span>
+        </a>
+        <a class="channel-btn" href="https://wa.me/989148316110" target="_blank" rel="noopener noreferrer">
+          <span>واتساپ</span>
+          <span class="channel-tag">09148316110</span>
+        </a>
+        <a class="channel-btn" href="https://eitaa.com/" target="_blank" rel="noopener noreferrer">
+          <span>ایتا</span>
+          <span class="channel-tag">پیام فوری</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- بخش انتخاب و آماده‌سازی فایل رسید -->
+    <div class="receipt-box">
+      <h2>انتخاب فایل رسید یا فاکتور</h2>
+      <p>می‌توانید تصویر رسید واریز یا فایل فاکتور را از گوشی یا سیستم انتخاب کنید تا نام فایل و پیش‌نمایش آن بررسی شود.</p>
+
+      <label class="file-drop" for="receiptFile">
+        <input id="receiptFile" type="file" accept="image/*,.pdf" onchange="handleFileSelect(event)" />
+        <span class="file-cta">انتخاب فایل رسید (تصویر یا PDF)</span>
+        <span class="file-hint">فرمت‌های مجاز: JPG, PNG, WEBP, PDF</span>
+      </label>
+
+      <div id="fileMeta" class="file-meta"></div>
+
+      <div id="previewWrap" class="preview-wrap">
+        <img id="previewImg" alt="پیش‌نمایش فایل رسید" />
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="action-btn" onclick="shareOrNotifyFile()">ثبت انتخاب فایل</button>
+        <button type="button" class="action-btn secondary" onclick="clearSelectedFile()">پاک کردن</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
     <div class="note">
-      لطفاً پیش از نهایی کردن واریز، نام صاحب حساب را در صفحه پرداخت بررسی و رسید را برای کایزن تایر ارسال کنید.
+      پیش از نهایی کردن واریز، نام صاحب حساب را در درگاه یا همراه بانک بررسی و رسید را ارسال کنید.
     </div>
   </div>
 
   <script>
+    let selectedFile = null;
+
     function copyText(button, text) {
+      if (!text) return;
       navigator.clipboard.writeText(text).then(() => {
         const oldText = button.textContent;
         button.textContent = "کپی شد";
@@ -266,7 +514,80 @@
         }, 1800);
       });
     }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + " بایت";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " کیلوبایت";
+      return (bytes / (1024 * 1024)).toFixed(2) + " مگابایت";
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      const metaEl = document.getElementById("fileMeta");
+      const previewWrap = document.getElementById("previewWrap");
+      const previewImg = document.getElementById("previewImg");
+      const statusMsg = document.getElementById("statusMsg");
+
+      statusMsg.textContent = "";
+      if (!file) {
+        clearSelectedFile();
+        return;
+      }
+
+      selectedFile = file;
+      metaEl.style.display = "block";
+      metaEl.textContent = "فایل انتخاب‌شده: " + file.name + " (" + formatSize(file.size) + ")";
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewWrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewWrap.style.display = "none";
+        previewImg.removeAttribute("src");
+      }
+    }
+
+    function shareOrNotifyFile() {
+      const statusMsg = document.getElementById("statusMsg");
+      if (!selectedFile) {
+        statusMsg.textContent = "ابتدا یک فایل رسید انتخاب کنید.";
+        return;
+      }
+
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [selectedFile] })) {
+        navigator.share({
+          title: "رسید واریز | کایزن تایر",
+          text: "رسید واریز وجه کایزن تایر",
+          files: [selectedFile]
+        }).then(() => {
+          statusMsg.textContent = "فایل برای اشتراک‌گذاری آماده شد.";
+        }).catch(() => {
+          statusMsg.textContent = "فایل «" + selectedFile.name + "» آماده است؛ آن را از بخش اشتراک‌گذاری یا پیام‌رسان بفرستید.";
+        });
+      } else {
+        statusMsg.textContent = "فایل «" + selectedFile.name + "» انتخاب شد. برای ارسال به کایزن تایر، آن را در پیام‌رسان (واتساپ، روبیکا یا ایتا) پیوست کنید.";
+      }
+    }
+
+    function clearSelectedFile() {
+      selectedFile = null;
+      const input = document.getElementById("receiptFile");
+      const metaEl = document.getElementById("fileMeta");
+      const previewWrap = document.getElementById("previewWrap");
+      const previewImg = document.getElementById("previewImg");
+      const statusMsg = document.getElementById("statusMsg");
+
+      input.value = "";
+      metaEl.style.display = "none";
+      metaEl.textContent = "";
+      previewWrap.style.display = "none";
+      previewImg.removeAttribute("src");
+      statusMsg.textContent = "";
+    }
   </script>
 </body>
 </html>
-
