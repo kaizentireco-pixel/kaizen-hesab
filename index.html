@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حساب‌های بانکی | کایزن تایر</title>
+  <title>اپلیکیشن جامع کایزن تایر</title>
   <style>
     :root {
       --bg: #0f131a;
@@ -23,32 +23,51 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 88px;
       font-family: Tahoma, Vazirmatn, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
     .header {
-      background: var(--card);
+      background: linear-gradient(160deg, #19202c 0%, #141922 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 22px 18px;
       text-align: center;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+      background: var(--row);
+      flex-shrink: 0;
     }
 
     .tire-badge {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--row);
       border: 5px solid #2b3342;
@@ -56,31 +75,70 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .tire-badge::after {
       content: "";
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--accent);
     }
 
     .header h1 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
+      margin: 0 0 4px;
+      font-size: 1.32rem;
       font-weight: 700;
     }
 
     .header p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .bank-card,
-    .receipt-box,
-    .connect-box {
+    .top-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .top-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tab-btn {
+      font-family: Tahoma, Vazirmatn, sans-serif;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #11141a;
+      border-color: var(--accent);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -89,34 +147,98 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-item {
+      background: var(--row);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .service-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .service-item span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      font-family: Tahoma, Vazirmatn, sans-serif;
+      background: var(--row);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .textarea-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .summary-box {
+      margin-top: 12px;
+      background: var(--row);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+      display: none;
+      white-space: pre-line;
+    }
+
     .bank-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .bank-title h2,
-    .receipt-box h2,
-    .connect-box h2 {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
-      color: var(--accent);
-    }
-
     .bank-title h2 {
       margin: 0;
-    }
-
-    .receipt-box p,
-    .connect-box p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.86rem;
     }
 
     .owner {
@@ -143,8 +265,8 @@
     .label {
       display: block;
       color: var(--muted);
-      font-size: 0.84rem;
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 5px;
     }
 
     .value-row {
@@ -158,7 +280,7 @@
       direction: ltr;
       text-align: left;
       font-family: Consolas, monospace;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
       word-break: break-all;
@@ -177,11 +299,6 @@
       padding: 7px 14px;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      filter: brightness(1.06);
     }
 
     .copy-btn.copied {
@@ -212,14 +329,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .channel-btn:hover {
-      border-color: var(--accent);
-      background: #232b3b;
     }
 
     .channel-btn.primary {
@@ -228,14 +339,9 @@
       border-color: var(--accent);
     }
 
-    .channel-btn.primary:hover {
-      filter: brightness(1.06);
-      background: var(--accent);
-    }
-
     .channel-tag {
-      font-size: 0.76rem;
-      opacity: 0.82;
+      font-size: 0.75rem;
+      opacity: 0.85;
       font-weight: 400;
     }
 
@@ -244,14 +350,9 @@
       border: 1.5px dashed #3b465c;
       background: var(--row);
       border-radius: 12px;
-      padding: 16px 14px;
+      padding: 14px;
       text-align: center;
       cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .file-drop:hover {
-      border-color: var(--accent);
     }
 
     .file-drop input[type="file"] {
@@ -267,7 +368,7 @@
       padding: 6px 14px;
       font-size: 0.84rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .file-hint {
@@ -283,19 +384,19 @@
       background: rgba(22, 163, 74, 0.12);
       border: 1px solid rgba(22, 163, 74, 0.35);
       color: #86efac;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       display: none;
       word-break: break-all;
     }
 
     .preview-wrap {
-      margin-top: 12px;
+      margin-top: 10px;
       display: none;
     }
 
     .preview-wrap img {
       max-width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       border-radius: 10px;
       border: 1px solid var(--border);
       display: block;
@@ -319,7 +420,7 @@
       border: none;
       border-radius: 10px;
       padding: 9px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -328,179 +429,243 @@
       color: var(--text);
       border: 1px solid var(--border);
       flex: 0 0 auto;
-      min-width: auto;
     }
 
     .status-msg {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.82rem;
       color: #fbbf24;
       min-height: 1.2em;
-    }
-
-    .note {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--accent);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.86rem;
-      margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div class="tire-badge" aria-hidden="true"></div>
-      <h1>حساب‌های بانکی کایزن تایر</h1>
-      <p>برای واریز وجه، شماره کارت، حساب یا شبا را کپی کنید</p>
+      <div class="header-top">
+        <img class="profile-avatar" src="avatar_280.jpg" alt="تصویر پروفایل کایزن تایر" />
+        <div class="tire-badge" aria-hidden="true"></div>
+      </div>
+      <h1>اپلیکیشن جامع کایزن تایر</h1>
+      <p>تعمیر و بازسازی تخصصی لاستیک، استعلام، حساب‌های بانکی و ارتباط سریع</p>
     </div>
 
-    <!-- بانک ملت -->
-    <div class="bank-card">
-      <div class="bank-title">
-        <h2>بانک ملت</h2>
-        <span class="owner">قادرنژادآقبلاغی</span>
-      </div>
-      <div class="field">
-        <span class="label">شماره کارت</span>
-        <div class="value-row">
-          <span class="num">6104-3387-8654-9705</span>
-          <button class="copy-btn" onclick="copyText(this, '6104338786549705')">کپی</button>
-        </div>
-      </div>
-      <div class="field">
-        <span class="label">شماره حساب</span>
-        <div class="value-row">
-          <span class="num">2009066464</span>
-          <button class="copy-btn" onclick="copyText(this, '2009066464')">کپی</button>
-        </div>
-      </div>
-      <div class="field">
-        <span class="label">شماره شبا</span>
-        <div class="value-row">
-          <span class="num">IR590120010000002009066464</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR590120010000002009066464')">کپی</button>
-        </div>
-      </div>
+    <div class="top-tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="switchTab('home', this)">خانه و خدمات</button>
+      <button type="button" class="tab-btn" onclick="switchTab('request', this)">استعلام و آسیب</button>
+      <button type="button" class="tab-btn" onclick="switchTab('banks', this)">حساب‌ها و رسید</button>
+      <button type="button" class="tab-btn" onclick="switchTab('connect', this)">ارتباط سریع</button>
     </div>
 
-    <!-- بانک تجارت -->
-    <div class="bank-card">
-      <div class="bank-title">
-        <h2>بانک تجارت</h2>
-        <span class="owner">قادرنژادآقبلاغی</span>
-      </div>
-      <div class="field">
-        <span class="label">شماره کارت</span>
-        <div class="value-row">
-          <span class="num">5859-8318-0045-6229</span>
-          <button class="copy-btn" onclick="copyText(this, '5859831800456229')">کپی</button>
+    <!-- بخش ۱: خانه و خدمات -->
+    <section id="sec-home" class="section active">
+      <div class="card">
+        <h2>خدمات تخصصی کایزن تایر</h2>
+        <p>تمرکز تخصصی ما بر تعمیر و بازسازی اصولی انواع لاستیک برای ناوگان و ماشین‌آلات سنگین و سبک است.</p>
+        <div class="services-grid">
+          <div class="service-item">
+            <strong>لاستیک معدنی و سنگین</strong>
+            <span>ترمیم بریدگی، دیواره و آسیب‌های سنگین دامپتراک، لودر و گریدر</span>
+          </div>
+          <div class="service-item">
+            <strong>اتوبوس و کامیون</strong>
+            <span>بازسازی و تعمیر تخصصی لاستیک‌های بین‌شهری و باری</span>
+          </div>
+          <div class="service-item">
+            <strong>خودروهای سواری</strong>
+            <span>تعمیر پنچری و آسیب‌های دیواره با استاندارد ایمنی</span>
+          </div>
+          <div class="service-item">
+            <strong>وب‌سایت سامان‌گستر فرتاک</strong>
+            <span>مشاهده اطلاعات تکمیلی در samangostarfartak.ir</span>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="action-btn" onclick="openTabByName('request')">ثبت گزارش آسیب و استعلام</button>
+          <button type="button" class="action-btn secondary" onclick="openTabByName('banks')">مشاهده حساب‌ها</button>
         </div>
       </div>
-      <div class="field">
-        <span class="label">شماره حساب</span>
-        <div class="value-row">
-          <span class="num">0143014960154</span>
-          <button class="copy-btn" onclick="copyText(this, '0143014960154')">کپی</button>
+    </section>
+
+    <!-- بخش ۲: ثبت گزارش آسیب و استعلام -->
+    <section id="sec-request" class="section">
+      <div class="card">
+        <h2>ثبت درخواست تعمیر و استعلام</h2>
+        <p>مشخصات لاستیک و نوع آسیب را وارد کنید تا خلاصه درخواست برای ارسال در پیام‌رسان آماده شود.</p>
+        <div class="form-grid">
+          <select id="tireType" class="select-control">
+            <option value="لاستیک معدنی / دامپتراک / لودر">لاستیک معدنی / دامپتراک / لودر</option>
+            <option value="لاستیک کامیون / اتوبوس">لاستیک کامیون / اتوبوس</option>
+            <option value="لاستیک سواری">لاستیک سواری</option>
+          </select>
+          <input id="tireSize" type="text" class="input-control" placeholder="سایز لاستیک (مثلاً 29.5R25 یا 12.00R24)" />
+          <input id="damageDesc" type="text" class="input-control" placeholder="نوع آسیب (پارگی دیواره، آج‌بریدگی، پنچری عمیق...)" />
+          <textarea id="extraNote" class="textarea-control" placeholder="توضیحات تکمیلی یا شماره تماس (اختیاری)"></textarea>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="action-btn" onclick="buildRequestSummary()">ساخت متن درخواست</button>
+          <button type="button" class="action-btn secondary" onclick="copyRequestSummary()">کپی متن</button>
+        </div>
+        <div id="requestSummary" class="summary-box"></div>
+      </div>
+    </section>
+
+    <!-- بخش ۳: حساب‌های بانکی و ارسال رسید -->
+    <section id="sec-banks" class="section">
+      <div class="card">
+        <div class="bank-title">
+          <h2>بانک ملت</h2>
+          <span class="owner">قادرنژادآقبلاغی</span>
+        </div>
+        <div class="field">
+          <span class="label">شماره کارت</span>
+          <div class="value-row">
+            <span class="num">6104-3387-8654-9705</span>
+            <button class="copy-btn" onclick="copyText(this, '6104338786549705')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره حساب</span>
+          <div class="value-row">
+            <span class="num">2009066464</span>
+            <button class="copy-btn" onclick="copyText(this, '2009066464')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره شبا</span>
+          <div class="value-row">
+            <span class="num">IR590120010000002009066464</span>
+            <button class="copy-btn" onclick="copyText(this, 'IR590120010000002009066464')">کپی</button>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <span class="label">شماره شبا</span>
-        <div class="value-row">
-          <span class="num">IR400180000000143014960154</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR400180000000143014960154')">کپی</button>
+
+      <div class="card">
+        <div class="bank-title">
+          <h2>بانک تجارت</h2>
+          <span class="owner">قادرنژادآقبلاغی</span>
+        </div>
+        <div class="field">
+          <span class="label">شماره کارت</span>
+          <div class="value-row">
+            <span class="num">5859-8318-0045-6229</span>
+            <button class="copy-btn" onclick="copyText(this, '5859831800456229')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره حساب</span>
+          <div class="value-row">
+            <span class="num">0143014960154</span>
+            <button class="copy-btn" onclick="copyText(this, '0143014960154')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره شبا</span>
+          <div class="value-row">
+            <span class="num">IR400180000000143014960154</span>
+            <button class="copy-btn" onclick="copyText(this, 'IR400180000000143014960154')">کپی</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- بانک ملی ایران -->
-    <div class="bank-card">
-      <div class="bank-title">
-        <h2>بانک ملی ایران</h2>
-        <span class="owner">قادرنژادی</span>
-      </div>
-      <div class="field">
-        <span class="label">شماره کارت</span>
-        <div class="value-row">
-          <span class="num">6037-9914-7351-3608</span>
-          <button class="copy-btn" onclick="copyText(this, '6037991473513608')">کپی</button>
+      <div class="card">
+        <div class="bank-title">
+          <h2>بانک ملی ایران</h2>
+          <span class="owner">قادرنژادی</span>
+        </div>
+        <div class="field">
+          <span class="label">شماره کارت</span>
+          <div class="value-row">
+            <span class="num">6037-9914-7351-3608</span>
+            <button class="copy-btn" onclick="copyText(this, '6037991473513608')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره حساب</span>
+          <div class="value-row">
+            <span class="num">0340140113002</span>
+            <button class="copy-btn" onclick="copyText(this, '0340140113002')">کپی</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">شماره شبا</span>
+          <div class="value-row">
+            <span class="num">IR970170000000340140113002</span>
+            <button class="copy-btn" onclick="copyText(this, 'IR970170000000340140113002')">کپی</button>
+          </div>
         </div>
       </div>
-      <div class="field">
-        <span class="label">شماره حساب</span>
-        <div class="value-row">
-          <span class="num">0340140113002</span>
-          <button class="copy-btn" onclick="copyText(this, '0340140113002')">کپی</button>
+
+      <div class="card">
+        <h2>انتخاب و آماده‌سازی فایل رسید</h2>
+        <p>تصویر رسید یا فایل فاکتور را انتخاب کنید تا پیش‌نمایش آن را ببینید و برای ارسال آماده کنید.</p>
+        <label class="file-drop" for="receiptFile">
+          <input id="receiptFile" type="file" accept="image/*,.pdf" onchange="handleFileSelect(event)" />
+          <span class="file-cta">انتخاب فایل رسید (تصویر یا PDF)</span>
+          <span class="file-hint">فرمت‌های مجاز: JPG, PNG, WEBP, PDF</span>
+        </label>
+        <div id="fileMeta" class="file-meta"></div>
+        <div id="previewWrap" class="preview-wrap">
+          <img id="previewImg" alt="پیش‌نمایش فایل رسید" />
+        </div>
+        <div class="actions-row">
+          <button type="button" class="action-btn" onclick="shareOrNotifyFile()">ثبت انتخاب فایل</button>
+          <button type="button" class="action-btn secondary" onclick="clearSelectedFile()">پاک کردن</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- بخش ۴: ارتباط سریع -->
+    <section id="sec-connect" class="section">
+      <div class="card">
+        <h2>ارتباط سریع و وب‌سایت‌ها</h2>
+        <p>برای ارسال رسید، استعلام یا ورود به وب‌سایت از مسیرهای زیر استفاده کنید:</p>
+        <div class="channels-grid">
+          <a class="channel-btn primary" href="http://samangostarfartak.ir/" target="_blank" rel="noopener noreferrer">
+            <span>سامان‌گستر فرتاک</span>
+            <span class="channel-tag">ورود</span>
+          </a>
+          <a class="channel-btn" href="https://kaizentireco-pixel.github.io" target="_blank" rel="noopener noreferrer">
+            <span>درگاه کایزن تایر</span>
+            <span class="channel-tag">GitHub</span>
+          </a>
+          <a class="channel-btn" href="https://rubika.ir/Gadernazhadi" target="_blank" rel="noopener noreferrer">
+            <span>روبیکا</span>
+            <span class="channel-tag">@Gadernazhadi</span>
+          </a>
+          <a class="channel-btn" href="https://wa.me/989148316110" target="_blank" rel="noopener noreferrer">
+            <span>واتساپ</span>
+            <span class="channel-tag">09148316110</span>
+          </a>
+          <a class="channel-btn" href="https://eitaa.com/" target="_blank" rel="noopener noreferrer">
+            <span>ایتا</span>
+            <span class="channel-tag">پیام فوری</span>
+          </a>
         </div>
       </div>
-      <div class="field">
-        <span class="label">شماره شبا</span>
-        <div class="value-row">
-          <span class="num">IR970170000000340140113002</span>
-          <button class="copy-btn" onclick="copyText(this, 'IR970170000000340140113002')">کپی</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- دسترسی سریع به پیام‌رسان‌ها و پیام‌رسان سازمانی -->
-    <div class="connect-box">
-      <h2>ارتباط سریع و ارسال رسید</h2>
-      <p>پس از واریز، رسید را از طریق یکی از مسیرهای زیر برای کایزن تایر ارسال کنید:</p>
-      <div class="channels-grid">
-        <a class="channel-btn primary" href="https://kaizentireco-pixel.github.io" target="_blank" rel="noopener noreferrer">
-          <span>پیام‌رسان و درگاه کایزن</span>
-          <span class="channel-tag">ورود</span>
-        </a>
-        <a class="channel-btn" href="https://rubika.ir/Gadernazhadi" target="_blank" rel="noopener noreferrer">
-          <span>روبیکا</span>
-          <span class="channel-tag">@Gadernazhadi</span>
-        </a>
-        <a class="channel-btn" href="https://wa.me/989148316110" target="_blank" rel="noopener noreferrer">
-          <span>واتساپ</span>
-          <span class="channel-tag">09148316110</span>
-        </a>
-        <a class="channel-btn" href="https://eitaa.com/" target="_blank" rel="noopener noreferrer">
-          <span>ایتا</span>
-          <span class="channel-tag">پیام فوری</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- بخش انتخاب و آماده‌سازی فایل رسید -->
-    <div class="receipt-box">
-      <h2>انتخاب فایل رسید یا فاکتور</h2>
-      <p>می‌توانید تصویر رسید واریز یا فایل فاکتور را از گوشی یا سیستم انتخاب کنید تا نام فایل و پیش‌نمایش آن بررسی شود.</p>
-
-      <label class="file-drop" for="receiptFile">
-        <input id="receiptFile" type="file" accept="image/*,.pdf" onchange="handleFileSelect(event)" />
-        <span class="file-cta">انتخاب فایل رسید (تصویر یا PDF)</span>
-        <span class="file-hint">فرمت‌های مجاز: JPG, PNG, WEBP, PDF</span>
-      </label>
-
-      <div id="fileMeta" class="file-meta"></div>
-
-      <div id="previewWrap" class="preview-wrap">
-        <img id="previewImg" alt="پیش‌نمایش فایل رسید" />
-      </div>
-
-      <div class="actions-row">
-        <button type="button" class="action-btn" onclick="shareOrNotifyFile()">ثبت انتخاب فایل</button>
-        <button type="button" class="action-btn secondary" onclick="clearSelectedFile()">پاک کردن</button>
-      </div>
-
-      <div id="statusMsg" class="status-msg"></div>
-    </div>
-
-    <div class="note">
-      پیش از نهایی کردن واریز، نام صاحب حساب را در درگاه یا همراه بانک بررسی و رسید را ارسال کنید.
-    </div>
+    </section>
   </div>
 
   <script>
     let selectedFile = null;
+    let builtRequestText = "";
+
+    function switchTab(name, btnEl) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      const targetSec = document.getElementById("sec-" + name);
+      if (targetSec) targetSec.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function openTabByName(name) {
+      const mapping = { home: 0, request: 1, banks: 2, connect: 3 };
+      const btns = document.querySelectorAll(".tab-btn");
+      const idx = mapping[name] ?? 0;
+      switchTab(name, btns[idx]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function copyText(button, text) {
       if (!text) return;
@@ -513,6 +678,29 @@
           button.classList.remove("copied");
         }, 1800);
       });
+    }
+
+    function buildRequestSummary() {
+      const typeVal = document.getElementById("tireType").value;
+      const sizeVal = document.getElementById("tireSize").value.trim() || "ثبت نشده";
+      const dmgVal = document.getElementById("damageDesc").value.trim() || "ثبت نشده";
+      const noteVal = document.getElementById("extraNote").value.trim();
+
+      builtRequestText =
+        "درخواست استعلام و تعمیر | کایزن تایر\n" +
+        "نوع لاستیک: " + typeVal + "\n" +
+        "سایز: " + sizeVal + "\n" +
+        "نوع آسیب: " + dmgVal +
+        (noteVal ? "\nتوضیحات: " + noteVal : "");
+
+      const box = document.getElementById("requestSummary");
+      box.style.display = "block";
+      box.textContent = builtRequestText;
+    }
+
+    function copyRequestSummary() {
+      if (!builtRequestText) buildRequestSummary();
+      navigator.clipboard.writeText(builtRequestText);
     }
 
     function formatSize(bytes) {
@@ -563,14 +751,9 @@
           title: "رسید واریز | کایزن تایر",
           text: "رسید واریز وجه کایزن تایر",
           files: [selectedFile]
-        }).then(() => {
-          statusMsg.textContent = "فایل برای اشتراک‌گذاری آماده شد.";
-        }).catch(() => {
-          statusMsg.textContent = "فایل «" + selectedFile.name + "» آماده است؛ آن را از بخش اشتراک‌گذاری یا پیام‌رسان بفرستید.";
-        });
-      } else {
-        statusMsg.textContent = "فایل «" + selectedFile.name + "» انتخاب شد. برای ارسال به کایزن تایر، آن را در پیام‌رسان (واتساپ، روبیکا یا ایتا) پیوست کنید.";
+        }).catch(() => {});
       }
+      statusMsg.textContent = "فایل «" + selectedFile.name + "» آماده ارسال است. می‌توانید آن را در واتساپ یا روبیکا ارسال کنید.";
     }
 
     function clearSelectedFile() {
